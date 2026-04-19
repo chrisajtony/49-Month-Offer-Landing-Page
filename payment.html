@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Cine Academy — Choose Your Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,600&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1A2020',
+            'charcoal-50': '#1E2626',
+            'charcoal-100': '#253030',
+            cream: '#F0EBE1',
+            'cream-muted': '#A8A39B',
+            'cream-dim': '#C8C3BB',
+            'cream-ghost': '#504B45',
+            crimson: '#8C1818',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #1A2020;
+      color: #F0EBE1;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.7;
+    }
+
+    /* Grain overlay */
+    .with-grain { position: relative; }
+    .with-grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Film-strip repeating border */
+    .filmstrip-h {
+      height: 7px;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px, transparent 10px,
+        rgba(240,235,225,0.18) 10px, rgba(240,235,225,0.18) 18px,
+        transparent 18px, transparent 28px
+      );
+    }
+
+    /* Section label */
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8C1818;
+    }
+    .label::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: #8C1818;
+    }
+
+    /* Headline */
+    .h-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      color: #F0EBE1;
+    }
+
+    /* Primary button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #8C1818;
+      color: #F0EBE1;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border: 1px solid rgba(160,30,30,0.4);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(140,24,24,0.35), 0 1px 3px rgba(0,0,0,0.5);
+      transition:
+        background 0.18s cubic-bezier(0.34,1.56,0.64,1),
+        transform 0.18s cubic-bezier(0.34,1.56,0.64,1),
+        box-shadow 0.18s ease;
+    }
+    .btn-primary:hover {
+      background: #A31E1E;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(140,24,24,0.45), 0 2px 6px rgba(0,0,0,0.6);
+    }
+    .btn-primary:focus-visible { outline: 2px solid #F0EBE1; outline-offset: 3px; }
+    .btn-primary:active { background: #701414; transform: translateY(0); }
+
+    /* Ghost button */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: #F0EBE1;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 1.0rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 15px 32px;
+      border: 1px solid rgba(240,235,225,0.22);
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        border-color 0.15s ease,
+        background 0.15s ease,
+        transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(240,235,225,0.5);
+      background: rgba(240,235,225,0.05);
+      transform: translateY(-1px);
+    }
+    .btn-ghost:focus-visible { outline: 2px solid #8C1818; outline-offset: 3px; }
+    .btn-ghost:active { transform: translateY(0); background: rgba(240,235,225,0.08); }
+
+    /* Cards */
+    .card-base {
+      background: #1E2626;
+      border: 1px solid rgba(240,235,225,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.5);
+    }
+    .card-elevated {
+      background: #253030;
+      border: 1px solid rgba(240,235,225,0.1);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.35), inset 0 1px 0 rgba(240,235,225,0.05);
+    }
+
+    /* Nav link */
+    .nav-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #A8A39B;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover { color: #F0EBE1; }
+    .nav-link:focus-visible { outline: 2px solid #8C1818; outline-offset: 3px; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #1A2020; }
+    ::-webkit-scrollbar-thumb { background: #2E3B3B; border-radius: 3px; }
+
+    /* Plan card */
+    .plan-card {
+      background: #1E2626;
+      border: 1px solid rgba(240,235,225,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.5);
+      transition:
+        transform 0.2s cubic-bezier(0.34,1.56,0.64,1),
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .plan-card.selected {
+      border-color: #8C1818;
+      box-shadow: 0 8px 32px rgba(140,24,24,0.25), 0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(240,235,225,0.05);
+    }
+    .plan-card.selected::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(140,24,24,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Toggle */
+    .billing-toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      background: #253030;
+      border: 1px solid rgba(240,235,225,0.12);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+    .billing-toggle.annual {
+      background: #8C1818;
+      border-color: rgba(140,24,24,0.5);
+    }
+    .billing-toggle-knob {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 18px;
+      height: 18px;
+      background: #F0EBE1;
+      border-radius: 50%;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .billing-toggle.annual .billing-toggle-knob {
+      transform: translateX(24px);
+    }
+
+    /* Price counter animation */
+    .price-num {
+      display: inline-block;
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .price-num.exit {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    .price-num.enter {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Badge */
+    .badge-annual {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(140,24,24,0.18);
+      border: 1px solid rgba(140,24,24,0.35);
+      color: #C8584A;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    /* Savings pill */
+    .savings-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(140,24,24,0.15);
+      border: 1px solid rgba(140,24,24,0.3);
+      padding: 5px 14px;
+      border-radius: 2px;
+    }
+
+    /* Feature check */
+    .feat-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .feat-check-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      color: #8C1818;
+    }
+
+    /* Fade-up entry */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-1 { animation: fadeUp 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.05s both; }
+    .anim-2 { animation: fadeUp 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.15s both; }
+    .anim-3 { animation: fadeUp 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.25s both; }
+    .anim-4 { animation: fadeUp 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.38s both; }
+    .anim-5 { animation: fadeUp 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.5s both; }
+
+    /* Selected radio dot */
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(240,235,225,0.2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease;
+    }
+    .plan-card.selected .radio-dot {
+      border-color: #8C1818;
+    }
+    .radio-dot-inner {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8C1818;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .plan-card.selected .radio-dot-inner {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══ -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:200;
+              background:rgba(26,32,32,0.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+              border-bottom:1px solid rgba(240,235,225,0.07);">
+    <div style="max-width:1200px;margin:0 auto;padding:0 32px;
+                display:flex;align-items:center;justify-content:space-between;height:68px;">
+
+      <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;" aria-label="Cine Academy home">
+        <img src="brand_assets/1775588991788.png" alt="" style="height:38px;width:38px;object-fit:contain;" aria-hidden="true">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.05rem;
+                    letter-spacing:0.07em;text-transform:uppercase;color:#F0EBE1;line-height:1.1;">
+          Cine<br>Academy
+        </div>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:28px;">
+        <a href="index.html" class="nav-link">← Back</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ══ HERO / HEADER ══ -->
+  <section class="with-grain" style="position:relative;padding:160px 32px 80px;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 0%,rgba(140,24,24,0.2) 0%,transparent 65%);pointer-events:none;z-index:0;"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 40% 40% at 90% 80%,rgba(37,48,48,0.8) 0%,transparent 65%);pointer-events:none;z-index:0;"></div>
+    <div class="filmstrip-h" style="position:absolute;top:0;left:0;right:0;opacity:0.7;z-index:2;"></div>
+
+    <div style="max-width:720px;margin:0 auto;text-align:center;position:relative;z-index:3;">
+      <div class="label anim-1" style="justify-content:center;margin-bottom:24px;">
+        Join the Community
+      </div>
+      <h1 class="h-display anim-2" style="font-size:clamp(2.8rem,6vw,4.5rem);margin-bottom:20px;">
+        One membership.<br>
+        <span style="color:#8C1818;">Every perspective.</span>
+      </h1>
+      <p class="anim-3" style="font-size:1.05rem;line-height:1.75;color:#A8A39B;max-width:500px;margin:0 auto;">
+        Choose the plan that works for you. Cancel anytime — no questions asked.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ══ PRICING CARDS ══ -->
+  <section style="padding:0 32px 120px;position:relative;">
+    <div style="max-width:860px;margin:0 auto;">
+
+      <!-- Billing toggle -->
+      <div class="anim-3" style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:52px;">
+        <span id="lbl-monthly" style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#F0EBE1;transition:color 0.15s ease;">Monthly</span>
+        <button
+          id="billing-toggle"
+          class="billing-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label="Switch to annual billing"
+          onclick="toggleBilling()"
+        >
+          <span class="billing-toggle-knob"></span>
+        </button>
+        <span id="lbl-annual" style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#504B45;transition:color 0.15s ease;">
+          Annually
+          <span id="save-badge" style="display:inline-flex;align-items:center;background:rgba(140,24,24,0.18);border:1px solid rgba(140,24,24,0.3);color:#C8584A;font-size:0.55rem;letter-spacing:0.08em;padding:2px 7px;border-radius:2px;margin-left:6px;vertical-align:middle;opacity:0;transition:opacity 0.2s ease;">Save 20%</span>
+        </span>
+      </div>
+
+      <!-- Cards grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" id="cards-grid">
+
+        <!-- ── Monthly Card ── -->
+        <div
+          class="plan-card selected anim-4"
+          id="card-monthly"
+          role="radio"
+          aria-checked="true"
+          tabindex="0"
+          onclick="selectPlan('monthly')"
+          onkeydown="if(event.key==='Enter'||event.key===' ')selectPlan('monthly')"
+          style="padding:0;border-radius:0;"
+        >
+          <div style="position:relative;z-index:1;padding:36px 36px 32px;">
+
+            <!-- Radio + label -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="radio-dot">
+                  <div class="radio-dot-inner"></div>
+                </div>
+                <span style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:#A8A39B;">Monthly</span>
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div style="margin-bottom:6px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:5rem;color:#F0EBE1;letter-spacing:-0.05em;line-height:1;" id="monthly-price">$49</span>
+            </div>
+            <p style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#A8A39B;margin-bottom:28px;">
+              Per month · billed monthly
+            </p>
+
+            <!-- CTA -->
+            <button
+              class="btn-primary"
+              id="btn-monthly"
+              style="width:100%;font-size:1rem;padding:16px 24px;border:none;"
+              onclick="event.stopPropagation();handleCheckout('monthly')"
+            >
+              Get Started Monthly
+            </button>
+
+            <!-- Divider -->
+            <div style="height:1px;background:rgba(240,235,225,0.07);margin:30px 0;"></div>
+
+            <!-- Features -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <p style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:#504B45;margin-bottom:6px;">What's included</p>
+
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Weekly live workshops with working DPs</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Full session archive access</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Live Q&amp;A with every guest DP</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Community of serious cinematographers</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Business &amp; career content</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Cancel anytime, no questions asked</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Annual Card ── -->
+        <div
+          class="plan-card anim-5"
+          id="card-annual"
+          role="radio"
+          aria-checked="false"
+          tabindex="0"
+          onclick="selectPlan('annual')"
+          onkeydown="if(event.key==='Enter'||event.key===' ')selectPlan('annual')"
+          style="padding:0;border-radius:0;"
+        >
+          <!-- "Best Value" ribbon -->
+          <div style="background:#8C1818;padding:9px 24px;display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#F0EBE1;">★ Best Value — Save 20%</span>
+          </div>
+
+          <div style="position:relative;z-index:1;padding:30px 36px 32px;">
+
+            <!-- Radio + label -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="radio-dot">
+                  <div class="radio-dot-inner"></div>
+                </div>
+                <span style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:#A8A39B;">Annual</span>
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:5rem;color:#F0EBE1;letter-spacing:-0.05em;line-height:1;">$470</span>
+            </div>
+            <p style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#A8A39B;margin-bottom:6px;">
+              Billed once yearly
+            </p>
+            <div class="savings-pill" style="margin-bottom:28px;display:inline-flex;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;color:#8C1818;">≈ $39.17/mo</span>
+              <span style="font-size:0.8rem;color:#504B45;">· saves $118/yr</span>
+            </div>
+
+            <!-- CTA -->
+            <button
+              class="btn-primary"
+              id="btn-annual"
+              style="width:100%;font-size:1rem;padding:16px 24px;border:none;"
+              onclick="event.stopPropagation();handleCheckout('annual')"
+            >
+              Get Started Annually
+            </button>
+
+            <!-- Divider -->
+            <div style="height:1px;background:rgba(240,235,225,0.07);margin:30px 0;"></div>
+
+            <!-- Features -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <p style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:#504B45;margin-bottom:6px;">Everything in monthly, plus</p>
+
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Weekly live workshops with working DPs</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Full session archive access</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Live Q&amp;A with every guest DP</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Community of serious cinematographers</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;">Business &amp; career content</span>
+              </div>
+              <div class="feat-check">
+                <svg class="feat-check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+                <span style="font-size:0.88rem;color:#C8C3BB;line-height:1.55;"><strong style="color:#F0EBE1;">Two months free</strong> vs. paying monthly</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Guarantee note -->
+      <div class="anim-5" style="text-align:center;margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;">
+          <span style="display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:#504B45;">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#504B45" stroke-width="1.5" aria-hidden="true"><path d="M10 2L3 7v6a9 9 0 0 0 7 8.94A9 9 0 0 0 17 13V7l-7-5z"/></svg>
+            Secure Checkout
+          </span>
+          <span style="display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:#504B45;">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#504B45" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l2.5 2.5"/></svg>
+            Cancel Anytime
+          </span>
+          <span style="display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:#504B45;">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#504B45" stroke-width="1.5" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>
+            Instant Access
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══ TRUST STRIP ══ -->
+  <section style="padding:64px 32px;background:#1E2626;border-top:1px solid rgba(240,235,225,0.06);">
+    <div style="max-width:680px;margin:0 auto;text-align:center;">
+      <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:0.03em;text-transform:uppercase;color:#F0EBE1;margin-bottom:14px;">
+        Not sure yet?
+      </p>
+      <p style="font-size:0.95rem;line-height:1.75;color:#A8A39B;margin-bottom:28px;">
+        Join monthly. If you don't find value in the first month, cancel before your next billing date. Zero friction, zero questions.
+      </p>
+      <a href="index.html" class="btn-ghost" style="font-size:0.85rem;padding:12px 28px;">Read more about Cine Academy</a>
+    </div>
+  </section>
+
+
+  <!-- ══ FOOTER ══ -->
+  <footer style="background:#111818;border-top:1px solid rgba(240,235,225,0.07);padding:36px 32px;">
+    <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="brand_assets/1775588991788.png" alt="Cine Academy" style="height:30px;width:30px;object-fit:contain;opacity:0.6;">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.88rem;letter-spacing:0.07em;text-transform:uppercase;color:#504B45;">Cine Academy</span>
+      </div>
+      <p style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:#504B45;">
+        © 2026 Cine Academy. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+
+  <script>
+    var currentPlan = 'monthly';
+
+    function selectPlan(plan) {
+      currentPlan = plan;
+
+      var cardMonthly = document.getElementById('card-monthly');
+      var cardAnnual  = document.getElementById('card-annual');
+      var toggle      = document.getElementById('billing-toggle');
+      var saveBadge   = document.getElementById('save-badge');
+      var lblMonthly  = document.getElementById('lbl-monthly');
+      var lblAnnual   = document.getElementById('lbl-annual');
+
+      if (plan === 'monthly') {
+        cardMonthly.classList.add('selected');
+        cardMonthly.setAttribute('aria-checked', 'true');
+        cardAnnual.classList.remove('selected');
+        cardAnnual.setAttribute('aria-checked', 'false');
+
+        toggle.classList.remove('annual');
+        toggle.setAttribute('aria-checked', 'false');
+        toggle.setAttribute('aria-label', 'Switch to annual billing');
+
+        lblMonthly.style.color = '#F0EBE1';
+        lblAnnual.style.color  = '#504B45';
+        saveBadge.style.opacity = '0';
+      } else {
+        cardAnnual.classList.add('selected');
+        cardAnnual.setAttribute('aria-checked', 'true');
+        cardMonthly.classList.remove('selected');
+        cardMonthly.setAttribute('aria-checked', 'false');
+
+        toggle.classList.add('annual');
+        toggle.setAttribute('aria-checked', 'true');
+        toggle.setAttribute('aria-label', 'Switch to monthly billing');
+
+        lblMonthly.style.color = '#504B45';
+        lblAnnual.style.color  = '#F0EBE1';
+        saveBadge.style.opacity = '1';
+      }
+    }
+
+    function toggleBilling() {
+      selectPlan(currentPlan === 'monthly' ? 'annual' : 'monthly');
+    }
+
+    function handleCheckout(plan) {
+      if (plan === 'monthly') {
+        window.location.href = 'https://buy.stripe.com/5kQ9AS3bz9Of9bvaLG5Ne05';
+      } else {
+        window.location.href = 'https://buy.stripe.com/eVq28q13r7G7drLf1W5Ne06';
+      }
+    }
+
+    // Responsive: stack cards on mobile
+    (function() {
+      var grid = document.getElementById('cards-grid');
+      function checkWidth() {
+        if (window.innerWidth < 640) {
+          grid.style.gridTemplateColumns = '1fr';
+        } else {
+          grid.style.gridTemplateColumns = '1fr 1fr';
+        }
+      }
+      checkWidth();
+      window.addEventListener('resize', checkWidth);
+    })();
+  </script>
+
+</body>
+</html>
